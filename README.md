@@ -4,6 +4,10 @@ Ask a question about company policy and get a short answer drawn only from the d
 
 The same pipeline serves a terminal loop and a local HTTP API. The chat window calls that API. Embeddings run on your machine through [Ollama](https://ollama.com). The written answer comes from Gemini.
 
+## Demo
+
+https://github.com/user-attachments/assets/3f3ed504-02a0-45f6-83e8-a148aee34264
+
 ## What you can ask
 
 The corpus is five plain-text policies for a fictional company, Acme:
