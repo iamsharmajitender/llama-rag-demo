@@ -95,7 +95,7 @@ flowchart LR
   classDef out fill:#ffffff,stroke:#1e293b,color:#1e293b,stroke-width:1.5px
 ```
 
-A larger version of the same picture, with the index path and the question path drawn apart, is in [`docs/architecture.html`](docs/architecture.html). The same request as a swimlane, one chat question from the typed line to the cited answer, is in [`docs/request.html`](docs/request.html). Open either file in a browser.
+A larger version of the same picture, with the index path and the question path drawn apart, is in [`docs/architecture.md`](docs/architecture.md). The same request as a swimlane, one chat question from the typed line to the cited answer, is in [`docs/request.md`](docs/request.md).
 
 ### What happens to one question
 
@@ -296,7 +296,8 @@ Answer synthesis is LlamaIndex `compact`, the default. The three reranked chunks
 | `rag/formatting.py` | Turns the model output into `Answer` / `Source`. |
 | `data/` | The five policy files. This is the only knowledge the assistant has. |
 | `storage/` | Persisted index. Created on start. Deleted by `scripts/stop.sh`. |
-| `docs/architecture.html` | The architecture diagram. |
+| `docs/architecture.md` | The architecture diagram. |
+| `docs/request.md` | One chat question, from the typed line to the cited answer. |
 
 ## Commands
 

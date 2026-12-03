@@ -1,73 +1,4 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>One policy question</title>
-  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <style>
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-    :root {
-      --color-paper:       #f8fafc;
-      --color-ink:         #1e293b;
-      --color-muted:       #64748b;
-      --color-soft:        #94a3b8;
-      --color-rule:        rgba(30,41,59,0.12);
-      --font-sans:   'Inter', system-ui, sans-serif;
-      --font-serif:  'Instrument Serif', 'Times New Roman', serif;
-      --font-mono:   ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-    }
-    body {
-      font-family: var(--font-sans);
-      background: var(--color-paper);
-      color: var(--color-ink);
-      min-height: 100vh;
-      padding: 3rem 2rem 4rem;
-    }
-    .container { max-width: 1120px; margin: 0 auto; }
-    .eyebrow {
-      font-family: var(--font-mono);
-      font-size: 0.72rem;
-      font-weight: 500;
-      letter-spacing: 0.18em;
-      text-transform: uppercase;
-      color: var(--color-muted);
-      margin-bottom: 0.5rem;
-    }
-    h1 {
-      font-family: var(--font-serif);
-      font-size: 1.75rem;
-      font-weight: 400;
-      letter-spacing: -0.02em;
-      line-height: 1.15;
-      margin-bottom: 0.75rem;
-    }
-    .lede {
-      font-size: 0.95rem;
-      line-height: 1.5;
-      color: var(--color-muted);
-      max-width: 40rem;
-      margin-bottom: 1.75rem;
-    }
-    svg { width: 100%; height: auto; display: block; }
-    footer {
-      margin-top: 1.5rem;
-      padding-top: 0.75rem;
-      border-top: 1px solid var(--color-rule);
-      font-family: var(--font-mono);
-      font-size: 0.72rem;
-      letter-spacing: 0.04em;
-      color: var(--color-soft);
-    }
-  </style>
-</head>
-<body>
-  <div class="container">
-    <p class="eyebrow">Swimlane · One request</p>
-    <h1>One question, from the chat to a cited answer</h1>
-    <p class="lede">This is a single chat question. The terminal skips the chat and the HTTP call and asks the query engine directly. Building the index already happened, so it is not on this path.</p>
-
-    <svg viewBox="0 0 1472 680" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="request-swimlane-title request-swimlane-desc">
+<svg viewBox="0 0 1472 680" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="request-swimlane-title request-swimlane-desc">
       <title id="request-swimlane-title">One policy question</title>
       <desc id="request-swimlane-desc">Swimlane of one chat question. The person asks, the chat posts to the API, the API checks the question, retrieval keeps the 10 nearest chunks then the best 3, Gemini writes from those passages, and the API returns the answer, source, and confidence for the chat to show.</desc>
       <defs>
@@ -200,8 +131,3 @@
       <line x1="700" y1="622" x2="724" y2="622" stroke="#2563eb" stroke-width="1.2" marker-end="url(#arrow-link)"/>
       <text x="732" y="626" fill="#64748b" font-size="8" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">HTTP call</text>
     </svg>
-
-    <footer>llama-rag-demo · chat · POST /ask · cosine · rerank · Gemini</footer>
-  </div>
-</body>
-</html>
