@@ -1,4 +1,4 @@
-# Policy assistant
+# Policy Assistant
 
 Ask about the company policies. Answers come only from those documents.
 

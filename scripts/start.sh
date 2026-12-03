@@ -89,7 +89,7 @@ if command -v open >/dev/null 2>&1; then
   open "$UI_URL" >/dev/null 2>&1 || true
 fi
 
-echo "Policy assistant is running"
+echo "Policy Assistant is running"
 echo "  API   $API_URL"
 echo "  Chat  $UI_URL"
 echo "Stop it with scripts/stop.sh"

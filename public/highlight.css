@@ -37,6 +37,13 @@ mark {
   margin-top: 0;
 }
 
+/* The wordmark is wider than the default logo slot. Size it by height. */
+#welcome-screen img.logo {
+  width: auto;
+  height: 1.75rem;
+  max-width: 100%;
+}
+
 .dark .relative.flex.flex-col.flex-grow.overflow-y-auto {
   border-color: hsl(111 22% 62%);
 }

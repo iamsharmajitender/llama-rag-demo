@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>One policy question</title>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --color-paper:       #f8fafc;
+      --color-ink:         #1e293b;
+      --color-muted:       #64748b;
+      --color-soft:        #94a3b8;
+      --color-rule:        rgba(30,41,59,0.12);
+      --font-sans:   'Inter', system-ui, sans-serif;
+      --font-serif:  'Instrument Serif', 'Times New Roman', serif;
+      --font-mono:   ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+    body {
+      font-family: var(--font-sans);
+      background: var(--color-paper);
+      color: var(--color-ink);
+      min-height: 100vh;
+      padding: 3rem 2rem 4rem;
+    }
+    .container { max-width: 1120px; margin: 0 auto; }
+    .eyebrow {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 500;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--color-muted);
+      margin-bottom: 0.5rem;
+    }
+    h1 {
+      font-family: var(--font-serif);
+      font-size: 1.75rem;
+      font-weight: 400;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+      margin-bottom: 0.75rem;
+    }
+    .lede {
+      font-size: 0.95rem;
+      line-height: 1.5;
+      color: var(--color-muted);
+      max-width: 40rem;
+      margin-bottom: 1.75rem;
+    }
+    svg { width: 100%; height: auto; display: block; }
+    footer {
+      margin-top: 1.5rem;
+      padding-top: 0.75rem;
+      border-top: 1px solid var(--color-rule);
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      letter-spacing: 0.04em;
+      color: var(--color-soft);
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <p class="eyebrow">Swimlane · One request</p>
+    <h1>One question, from the chat to a cited answer</h1>
+    <p class="lede">This is a single chat question. The terminal skips the chat and the HTTP call and asks the query engine directly. Building the index already happened, so it is not on this path.</p>
+
+    <svg viewBox="0 0 1472 680" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="request-swimlane-title request-swimlane-desc">
+      <title id="request-swimlane-title">One policy question</title>
+      <desc id="request-swimlane-desc">Swimlane of one chat question. The person asks, the chat posts to the API, the API checks the question, retrieval keeps the 10 nearest chunks then the best 3, Gemini writes from those passages, and the API returns the answer, source, and confidence for the chat to show.</desc>
+      <defs>
+        <marker id="arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+          <polygon points="0 0, 8 3, 0 6" fill="#64748b"/>
+        </marker>
+        <marker id="arrow-accent" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+          <polygon points="0 0, 8 3, 0 6" fill="#3b82f6"/>
+        </marker>
+        <marker id="arrow-link" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+          <polygon points="0 0, 8 3, 0 6" fill="#2563eb"/>
+        </marker>
+      </defs>
+
+      <rect width="1472" height="680" fill="#f8fafc"/>
+
+      <!-- Lanes -->
+      <line x1="32" y1="64" x2="1440" y2="64" stroke="rgba(30,41,59,0.22)" stroke-width="1"/>
+      <line x1="32" y1="160" x2="1440" y2="160" stroke="rgba(30,41,59,0.12)" stroke-width="1"/>
+      <line x1="32" y1="256" x2="1440" y2="256" stroke="rgba(30,41,59,0.12)" stroke-width="1"/>
+      <line x1="32" y1="352" x2="1440" y2="352" stroke="rgba(30,41,59,0.12)" stroke-width="1"/>
+      <line x1="32" y1="448" x2="1440" y2="448" stroke="rgba(30,41,59,0.12)" stroke-width="1"/>
+      <line x1="32" y1="544" x2="1440" y2="544" stroke="rgba(30,41,59,0.22)" stroke-width="1"/>
+      <line x1="152" y1="64" x2="152" y2="544" stroke="rgba(30,41,59,0.22)" stroke-width="1"/>
+
+      <text x="40" y="116" fill="#64748b" font-size="8" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" letter-spacing="0.14em">YOU</text>
+      <text x="40" y="212" fill="#64748b" font-size="8" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" letter-spacing="0.14em">CHAT</text>
+      <text x="40" y="308" fill="#64748b" font-size="8" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" letter-spacing="0.14em">API</text>
+      <text x="40" y="404" fill="#64748b" font-size="8" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" letter-spacing="0.14em">RETRIEVAL</text>
+      <text x="40" y="500" fill="#64748b" font-size="8" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" letter-spacing="0.14em">GEMINI</text>
+
+      <!-- Arrows, behind the boxes -->
+      <path d="M 312,112 H 328 Q 336,112 336,120 V 200 Q 336,208 344,208 H 352" fill="none" stroke="#64748b" stroke-width="1.2" marker-end="url(#arrow)"/>
+      <path d="M 428,236 V 252 Q 428,260 436,260 H 604 Q 612,260 612,268 V 276" fill="none" stroke="#2563eb" stroke-width="1.2" marker-end="url(#arrow-link)"/>
+      <path d="M 612,332 V 348 Q 612,356 620,356 H 784 Q 792,356 792,364 V 372" fill="none" stroke="#64748b" stroke-width="1.2" marker-end="url(#arrow)"/>
+      <line x1="864" y1="400" x2="960" y2="400" stroke="#64748b" stroke-width="1.2" marker-end="url(#arrow)"/>
+      <line x1="1032" y1="428" x2="1032" y2="468" stroke="#3b82f6" stroke-width="1.2" marker-end="url(#arrow-accent)"/>
+      <path d="M 1104,496 H 1168 Q 1176,496 1176,488 V 312 Q 1176,304 1184,304 H 1248" fill="none" stroke="#2563eb" stroke-width="1.2" marker-end="url(#arrow-link)"/>
+      <line x1="1328" y1="276" x2="1328" y2="236" stroke="#64748b" stroke-width="1.2" marker-end="url(#arrow)"/>
+
+      <!-- Arrow labels. Masks sit off the stroke and off the boxes. -->
+      <rect x="348" y="148" width="40" height="12" rx="2" fill="#f8fafc"/>
+      <text x="368" y="157" fill="#64748b" font-size="8" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" text-anchor="middle" letter-spacing="0.06em">ASK</text>
+
+      <rect x="516" y="240" width="72" height="12" rx="2" fill="#f8fafc"/>
+      <text x="552" y="249" fill="#2563eb" font-size="8" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" text-anchor="middle" letter-spacing="0.06em">POST /ASK</text>
+
+      <rect x="704" y="336" width="48" height="12" rx="2" fill="#f8fafc"/>
+      <text x="728" y="345" fill="#64748b" font-size="8" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" text-anchor="middle" letter-spacing="0.06em">QUERY</text>
+
+      <rect x="884" y="380" width="56" height="12" rx="2" fill="#f8fafc"/>
+      <text x="912" y="389" fill="#64748b" font-size="8" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" text-anchor="middle" letter-spacing="0.06em">TOP 10</text>
+
+      <rect x="1044" y="440" width="52" height="12" rx="2" fill="#f8fafc"/>
+      <text x="1070" y="449" fill="#3b82f6" font-size="8" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" text-anchor="middle" letter-spacing="0.06em">BEST 3</text>
+
+      <rect x="1112" y="392" width="56" height="12" rx="2" fill="#f8fafc"/>
+      <text x="1140" y="401" fill="#2563eb" font-size="8" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" text-anchor="middle" letter-spacing="0.06em">DRAFT</text>
+
+      <rect x="1340" y="248" width="56" height="12" rx="2" fill="#f8fafc"/>
+      <text x="1368" y="257" fill="#64748b" font-size="8" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" text-anchor="middle" letter-spacing="0.06em">JSON</text>
+
+      <!-- Ask -->
+      <rect x="176" y="84" width="136" height="56" rx="6" fill="#f8fafc"/>
+      <rect x="176" y="84" width="136" height="56" rx="6" fill="rgba(100,116,139,0.10)" stroke="#94a3b8" stroke-width="1"/>
+      <text x="244" y="108" fill="#1e293b" font-size="12" font-weight="600" font-family="Inter, sans-serif" text-anchor="middle">Ask</text>
+      <text x="244" y="124" fill="#64748b" font-size="8" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" text-anchor="middle">chat window</text>
+
+      <!-- Send -->
+      <rect x="352" y="180" width="152" height="56" rx="6" fill="#f8fafc"/>
+      <rect x="352" y="180" width="152" height="56" rx="6" fill="#ffffff" stroke="#1e293b" stroke-width="1"/>
+      <text x="428" y="204" fill="#1e293b" font-size="12" font-weight="600" font-family="Inter, sans-serif" text-anchor="middle">Send question</text>
+      <text x="428" y="220" fill="#64748b" font-size="8" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" text-anchor="middle">POST /ask</text>
+
+      <!-- Check -->
+      <rect x="536" y="276" width="152" height="56" rx="6" fill="#f8fafc"/>
+      <rect x="536" y="276" width="152" height="56" rx="6" fill="#ffffff" stroke="#1e293b" stroke-width="1"/>
+      <text x="612" y="300" fill="#1e293b" font-size="12" font-weight="600" font-family="Inter, sans-serif" text-anchor="middle">Check question</text>
+      <text x="612" y="316" fill="#64748b" font-size="8" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" text-anchor="middle">reject if blank</text>
+
+      <!-- Cosine -->
+      <rect x="720" y="372" width="144" height="56" rx="6" fill="#f8fafc"/>
+      <rect x="720" y="372" width="144" height="56" rx="6" fill="rgba(30,41,59,0.05)" stroke="#64748b" stroke-width="1"/>
+      <text x="792" y="396" fill="#1e293b" font-size="12" font-weight="600" font-family="Inter, sans-serif" text-anchor="middle">Nearest 10</text>
+      <text x="792" y="412" fill="#64748b" font-size="8" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" text-anchor="middle">cosine · local</text>
+
+      <!-- Rerank, focal -->
+      <rect x="960" y="372" width="144" height="56" rx="6" fill="#f8fafc"/>
+      <rect x="960" y="372" width="144" height="56" rx="6" fill="rgba(59,130,246,0.08)" stroke="#3b82f6" stroke-width="1.2"/>
+      <text x="1032" y="396" fill="#1e293b" font-size="12" font-weight="600" font-family="Inter, sans-serif" text-anchor="middle">Keep best 3</text>
+      <text x="1032" y="412" fill="#64748b" font-size="8" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" text-anchor="middle">rerank · file label</text>
+
+      <!-- Gemini -->
+      <rect x="960" y="468" width="144" height="56" rx="6" fill="#f8fafc"/>
+      <rect x="960" y="468" width="144" height="56" rx="6" fill="rgba(30,41,59,0.03)" stroke="rgba(30,41,59,0.30)" stroke-width="1"/>
+      <text x="1032" y="492" fill="#1e293b" font-size="12" font-weight="600" font-family="Inter, sans-serif" text-anchor="middle">Write answer</text>
+      <text x="1032" y="508" fill="#64748b" font-size="8" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" text-anchor="middle">1–3 sentences</text>
+
+      <!-- Shape -->
+      <rect x="1248" y="276" width="160" height="56" rx="6" fill="#f8fafc"/>
+      <rect x="1248" y="276" width="160" height="56" rx="6" fill="#ffffff" stroke="#1e293b" stroke-width="1"/>
+      <text x="1328" y="300" fill="#1e293b" font-size="12" font-weight="600" font-family="Inter, sans-serif" text-anchor="middle">Shape response</text>
+      <text x="1328" y="316" fill="#64748b" font-size="8" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" text-anchor="middle">answer · source · %</text>
+
+      <!-- Show -->
+      <rect x="1248" y="180" width="160" height="56" rx="6" fill="#f8fafc"/>
+      <rect x="1248" y="180" width="160" height="56" rx="6" fill="#ffffff" stroke="#1e293b" stroke-width="1"/>
+      <text x="1328" y="204" fill="#1e293b" font-size="12" font-weight="600" font-family="Inter, sans-serif" text-anchor="middle">Show the source</text>
+      <text x="1328" y="220" fill="#64748b" font-size="8" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" text-anchor="middle">highlight the file</text>
+
+      <!-- Legend -->
+      <line x1="32" y1="576" x2="1440" y2="576" stroke="rgba(30,41,59,0.10)" stroke-width="0.8"/>
+      <text x="32" y="600" fill="#64748b" font-size="8" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" letter-spacing="0.14em">LEGEND</text>
+
+      <rect x="32" y="616" width="12" height="12" rx="2" fill="rgba(100,116,139,0.10)" stroke="#94a3b8" stroke-width="1"/>
+      <text x="52" y="626" fill="#64748b" font-size="8" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">Person</text>
+
+      <rect x="140" y="616" width="12" height="12" rx="2" fill="#ffffff" stroke="#1e293b" stroke-width="1"/>
+      <text x="160" y="626" fill="#64748b" font-size="8" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">Step</text>
+
+      <rect x="228" y="616" width="12" height="12" rx="2" fill="rgba(30,41,59,0.05)" stroke="#64748b" stroke-width="1"/>
+      <text x="248" y="626" fill="#64748b" font-size="8" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">Index lookup</text>
+
+      <rect x="368" y="616" width="12" height="12" rx="2" fill="rgba(59,130,246,0.08)" stroke="#3b82f6" stroke-width="1"/>
+      <text x="388" y="626" fill="#64748b" font-size="8" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">What Gemini sees</text>
+
+      <rect x="540" y="616" width="12" height="12" rx="2" fill="rgba(30,41,59,0.03)" stroke="rgba(30,41,59,0.30)" stroke-width="1"/>
+      <text x="560" y="626" fill="#64748b" font-size="8" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">External model</text>
+
+      <line x1="700" y1="622" x2="724" y2="622" stroke="#2563eb" stroke-width="1.2" marker-end="url(#arrow-link)"/>
+      <text x="732" y="626" fill="#64748b" font-size="8" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">HTTP call</text>
+    </svg>
+
+    <footer>llama-rag-demo · chat · POST /ask · cosine · rerank · Gemini</footer>
+  </div>
+</body>
+</html>

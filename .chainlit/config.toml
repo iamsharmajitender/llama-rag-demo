@@ -25,7 +25,7 @@ enabled = false
 enabled = false
 
 [UI]
-name = "Policy assistant"
+name = "Policy Assistant"
 description = "Answers drawn only from the company policies in this repo."
 default_theme = "light"
 language = "en-US"

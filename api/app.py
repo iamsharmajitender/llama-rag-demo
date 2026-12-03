@@ -63,7 +63,7 @@ def create_app(engine=None) -> FastAPI:
         app.state.status = status
         yield
 
-    app = FastAPI(title="Policy assistant", lifespan=lifespan)
+    app = FastAPI(title="Policy Assistant", lifespan=lifespan)
 
     @app.exception_handler(RequestValidationError)
     async def validation_error(_request, exc: RequestValidationError):
