@@ -1,0 +1,213 @@
+[
+  {
+    "id": "conduct-gift-limit",
+    "question": "What is the gift value limit that does not require prior approval?",
+    "expected_answer": "Employees may accept gifts or hospitality valued at up to AUD 100 from a single source in a calendar year without prior approval.",
+    "must_include": [
+      "AUD 100"
+    ],
+    "must_not_include": [],
+    "expected_source": "code-of-conduct-policy.txt",
+    "abstain": false
+  },
+  {
+    "id": "conduct-anonymous-concern",
+    "question": "How can employees raise a concern anonymously?",
+    "expected_answer": "Employees can raise concerns anonymously through the SpeakUp hotline at speakup.acme.example.",
+    "must_include": [
+      "speakup.acme.example"
+    ],
+    "must_not_include": [],
+    "expected_source": "code-of-conduct-policy.txt",
+    "abstain": false
+  },
+  {
+    "id": "conduct-outside-employment",
+    "question": "Is outside employment allowed without approval?",
+    "expected_answer": "Outside employment requires prior written approval if it overlaps with Acme's business.",
+    "must_include": [
+      "prior written approval"
+    ],
+    "must_not_include": [],
+    "expected_source": "code-of-conduct-policy.txt",
+    "abstain": false
+  },
+  {
+    "id": "expense-claim-deadline",
+    "question": "Within how many days of a transaction must an expense claim be lodged?",
+    "expected_answer": "Claims must be lodged in the expense system within 30 days of the transaction date.",
+    "must_include": [
+      "30 days"
+    ],
+    "must_not_include": [],
+    "expected_source": "expense-reimbursement-policy.txt",
+    "abstain": false
+  },
+  {
+    "id": "expense-meal-allowance",
+    "question": "What is the daily meal allowance for overnight domestic travel in Australia?",
+    "expected_answer": "The daily meal allowance for overnight travel within Australia is AUD 85.",
+    "must_include": [
+      "AUD 85"
+    ],
+    "must_not_include": [
+      "AUD 120"
+    ],
+    "expected_source": "expense-reimbursement-policy.txt",
+    "abstain": false
+  },
+  {
+    "id": "expense-high-value-approval",
+    "question": "Who must approve an expense above AUD 2,000?",
+    "expected_answer": "Expenses above AUD 2,000 require Finance Director approval before the spend occurs.",
+    "must_include": [
+      "Finance Director"
+    ],
+    "must_not_include": [],
+    "expected_source": "expense-reimbursement-policy.txt",
+    "abstain": false
+  },
+  {
+    "id": "leave-annual-accrual",
+    "question": "How many days of paid annual leave do full-time employees accrue each year?",
+    "expected_answer": "Full-time employees accrue 20 days of paid annual leave per year.",
+    "must_include": [
+      "20 days"
+    ],
+    "must_not_include": [
+      "10 days"
+    ],
+    "expected_source": "leave-and-time-off-policy.txt",
+    "abstain": false
+  },
+  {
+    "id": "leave-medical-certificate",
+    "question": "When is a medical certificate required for personal leave?",
+    "expected_answer": "A medical certificate is required for absences of more than two consecutive working days, or when the absence falls on a day immediately before or after a public holiday.",
+    "must_include": [
+      "two consecutive"
+    ],
+    "must_not_include": [],
+    "expected_source": "leave-and-time-off-policy.txt",
+    "abstain": false
+  },
+  {
+    "id": "leave-parental",
+    "question": "How much company-paid parental leave can eligible employees take?",
+    "expected_answer": "Eligible employees with at least 12 months of continuous service may take up to 18 weeks of company-paid parental leave.",
+    "must_include": [
+      "18 weeks"
+    ],
+    "must_not_include": [],
+    "expected_source": "leave-and-time-off-policy.txt",
+    "abstain": false
+  },
+  {
+    "id": "security-incident-report",
+    "question": "How quickly must a suspected security incident be reported?",
+    "expected_answer": "Suspected security incidents must be reported to security@acme.example within one hour of discovery.",
+    "must_include": [
+      "security@acme.example",
+      "one hour"
+    ],
+    "must_not_include": [],
+    "expected_source": "information-security-policy.txt",
+    "abstain": false
+  },
+  {
+    "id": "security-mfa",
+    "question": "Is multi-factor authentication required for production system access?",
+    "expected_answer": "Multi-factor authentication (MFA) is mandatory for all accounts that can reach production systems or customer data.",
+    "must_include": [
+      "mandatory"
+    ],
+    "must_not_include": [],
+    "expected_source": "information-security-policy.txt",
+    "abstain": false
+  },
+  {
+    "id": "security-laptop-lock",
+    "question": "After how many minutes of inactivity must a company laptop lock?",
+    "expected_answer": "Company laptops must lock after five minutes of inactivity.",
+    "must_include": [
+      "five minutes"
+    ],
+    "must_not_include": [],
+    "expected_source": "information-security-policy.txt",
+    "abstain": false
+  },
+  {
+    "id": "remote-hybrid-days",
+    "question": "How many days per week must a hybrid employee come into the office?",
+    "expected_answer": "Hybrid employees must attend the office at least two days per week, unless their manager grants a temporary exception.",
+    "must_include": [
+      "two days"
+    ],
+    "must_not_include": [],
+    "expected_source": "remote-work-policy.txt",
+    "abstain": false
+  },
+  {
+    "id": "remote-stipend",
+    "question": "What home-office stipend does Acme provide for remote workers?",
+    "expected_answer": "Acme provides a one-time home-office stipend of AUD 500, in addition to a company laptop and headset.",
+    "must_include": [
+      "AUD 500"
+    ],
+    "must_not_include": [],
+    "expected_source": "remote-work-policy.txt",
+    "abstain": false
+  },
+  {
+    "id": "remote-core-hours",
+    "question": "During which hours must remote employees be reachable on chat and email?",
+    "expected_answer": "Remote employees must be reachable between 10:00 and 15:00 in their local time zone on scheduled workdays.",
+    "must_include": [
+      "10:00",
+      "15:00"
+    ],
+    "must_not_include": [],
+    "expected_source": "remote-work-policy.txt",
+    "abstain": false
+  },
+  {
+    "id": "abstain-referral-bonus",
+    "question": "What is the employee referral bonus?",
+    "expected_answer": "I could not find that in the available documents. Please reach out to customercare@jitu.com.",
+    "must_include": [
+      "could not find that in the available documents",
+      "customercare@jitu.com"
+    ],
+    "must_not_include": [
+      "AUD"
+    ],
+    "expected_source": null,
+    "abstain": true
+  },
+  {
+    "id": "abstain-password-rotation",
+    "question": "How often must employees change their passwords?",
+    "expected_answer": "I could not find that in the available documents. Please reach out to customercare@jitu.com.",
+    "must_include": [
+      "could not find that in the available documents",
+      "customercare@jitu.com"
+    ],
+    "must_not_include": [
+      "90 days"
+    ],
+    "expected_source": null,
+    "abstain": true
+  },
+  {
+    "id": "abstain-public-holiday-count",
+    "question": "How many public holidays does Acme grant each year?",
+    "expected_answer": "I could not find that in the available documents. Please reach out to customercare@jitu.com.",
+    "must_include": [
+      "could not find that in the available documents",
+      "customercare@jitu.com"
+    ],
+    "must_not_include": [],
+    "expected_source": null,
+    "abstain": true
+  }
+]

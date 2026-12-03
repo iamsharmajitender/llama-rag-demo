@@ -1,0 +1,34 @@
+[project]
+user_env = []
+session_timeout = 3600
+user_session_timeout = 1296000
+cache = false
+persist_user_env = false
+mask_user_env = false
+allow_origins = ["*"]
+
+[features]
+unsafe_allow_html = false
+latex = false
+user_message_markdown = true
+edit_message = true
+
+[features.spontaneous_file_upload]
+enabled = false
+
+[features.audio]
+enabled = false
+
+[features.mcp]
+enabled = false
+
+[UI]
+name = "Policy assistant"
+description = "Answers drawn only from the company policies in this repo."
+default_theme = "light"
+language = "en-US"
+cot = "hidden"
+confirm_new_chat = false
+
+[meta]
+generated_by = "2.12.0"

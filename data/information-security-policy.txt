@@ -1,0 +1,43 @@
+ACME CORPORATION
+Information Security Policy
+Document ID: POL-IS-002
+Effective Date: 1 January 2026
+Owner: Chief Information Security Officer
+
+1. Purpose
+This policy defines how Acme protects company and customer data. It applies to all
+employees, contractors, and third parties who access Acme systems.
+
+2. Access Control
+Access to systems is granted on a least-privilege basis. Multi-factor authentication
+(MFA) is mandatory for all accounts that can reach production systems or customer
+data. Shared passwords are prohibited. Access reviews run quarterly.
+
+3. Data Classification
+Data is classified as Public, Internal, Confidential, or Restricted. Confidential
+and Restricted data must be encrypted at rest and in transit. Restricted data may
+not leave Acme-managed devices or approved cloud services without written approval
+from the CISO.
+
+4. Incident Reporting
+Anyone who suspects a security incident must report it to security@acme.example
+within one hour of discovery. Do not attempt to investigate or delete evidence
+yourself. The Security Operations team will triage and respond.
+
+5. Acceptable Use of Devices
+Company laptops must run the corporate endpoint agent, keep automatic updates
+enabled, and lock after five minutes of inactivity. Personal cloud sync tools
+(for example Dropbox or iCloud Drive) must not be used to store company files.
+
+Frequently Asked Questions
+
+Q1: How quickly must a suspected security incident be reported?
+A1: Suspected security incidents must be reported to security@acme.example within
+one hour of discovery.
+
+Q2: Is multi-factor authentication required for production system access?
+A2: Yes. Multi-factor authentication (MFA) is mandatory for all accounts that can
+reach production systems or customer data.
+
+Q3: After how many minutes of inactivity must a company laptop lock?
+A3: Company laptops must lock after five minutes of inactivity.

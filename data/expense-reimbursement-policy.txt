@@ -1,0 +1,42 @@
+ACME CORPORATION
+Expense Reimbursement Policy
+Document ID: POL-EX-004
+Effective Date: 1 January 2026
+Owner: Finance
+
+1. Purpose
+This policy describes which business expenses Acme will reimburse, the approval
+limits, and how employees submit claims.
+
+2. Eligible Expenses
+Reimbursable expenses include client travel, approved training, work-related
+meals with external parties, and essential tools not available through IT.
+Personal commuting, traffic fines, and home utility bills are not reimbursable.
+
+3. Approval Limits
+Expenses up to AUD 200 may be approved by the line manager. Expenses between
+AUD 201 and AUD 2,000 require the department head's approval. Expenses above
+AUD 2,000 require Finance Director approval before the spend occurs.
+
+4. Submission Rules
+Claims must be lodged in the expense system within 30 days of the transaction
+date. An itemised receipt is required for every claim over AUD 25. Card
+statements alone are not sufficient. Missing receipts may result in rejection.
+
+5. Travel Meals
+When travelling overnight for work, the daily meal allowance is AUD 85 within
+Australia and AUD 120 internationally. Alcohol is reimbursable only when
+entertaining clients and must be noted on the claim.
+
+Frequently Asked Questions
+
+Q1: Within how many days of a transaction must an expense claim be lodged?
+A1: Claims must be lodged in the expense system within 30 days of the
+transaction date.
+
+Q2: What is the daily meal allowance for overnight domestic travel in Australia?
+A2: The daily meal allowance for overnight travel within Australia is AUD 85.
+
+Q3: Who must approve an expense above AUD 2,000?
+A3: Expenses above AUD 2,000 require Finance Director approval before the spend
+occurs.

@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Policy assistant architecture</title>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --color-paper:       #f8fafc;
+      --color-paper-2:     #f1f5f9;
+      --color-ink:         #1e293b;
+      --color-muted:       #64748b;
+      --color-soft:        #94a3b8;
+      --color-rule:        rgba(30,41,59,0.12);
+      --color-accent:      #3b82f6;
+      --color-accent-tint: rgba(59,130,246,0.08);
+      --color-link:        #2563eb;
+      --font-sans:   'Inter', system-ui, sans-serif;
+      --font-serif:  'Instrument Serif', 'Times New Roman', serif;
+      --font-mono:   ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+    body {
+      font-family: var(--font-sans);
+      background: var(--color-paper);
+      color: var(--color-ink);
+      min-height: 100vh;
+      padding: 3rem 2rem 4rem;
+    }
+    .container { max-width: 960px; margin: 0 auto; }
+    .eyebrow {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 500;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--color-muted);
+      margin-bottom: 0.5rem;
+    }
+    h1 {
+      font-family: var(--font-serif);
+      font-size: 1.75rem;
+      font-weight: 400;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+      margin-bottom: 0.75rem;
+    }
+    .lede {
+      font-size: 0.95rem;
+      line-height: 1.5;
+      color: var(--color-muted);
+      max-width: 38rem;
+      margin-bottom: 1.75rem;
+    }
+    svg { width: 100%; height: auto; display: block; }
+    .cards {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr 0.9fr;
+      gap: 16px;
+      margin-top: 1.75rem;
+    }
+    .card {
+      background: #ffffff;
+      border: 1px solid var(--color-rule);
+      border-radius: 6px;
+      padding: 1.25rem;
+    }
+    .card .eyebrow { margin-bottom: 0.65rem; }
+    .card-header { display: flex; align-items: center; gap: 8px; margin-bottom: 0.75rem; }
+    .card-header h2 { font-size: 0.95rem; font-weight: 600; letter-spacing: -0.01em; }
+    .dot { width: 8px; height: 8px; border-radius: 50%; flex: none; }
+    .dot.ink { background: var(--color-ink); }
+    .dot.accent { background: var(--color-accent); }
+    .dot.link { background: var(--color-link); }
+    .card ul { padding-left: 1.1rem; color: var(--color-muted); font-size: 0.85rem; line-height: 1.45; }
+    .card li + li { margin-top: 0.35rem; }
+    footer {
+      margin-top: 2rem;
+      padding-top: 0.75rem;
+      border-top: 1px solid var(--color-rule);
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      letter-spacing: 0.04em;
+      color: var(--color-soft);
+    }
+    @media (max-width: 800px) {
+      .cards { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <p class="eyebrow">Architecture · Policy assistant</p>
+    <h1>How a policy question becomes a cited answer</h1>
+    <p class="lede">Documents are embedded once with a local model and kept on disk. Each question reuses that index, keeps the three most relevant passages, and asks Gemini to answer only from those passages.</p>
+
+    <svg viewBox="0 0 960 520" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="rag-arch-title rag-arch-desc">
+      <title id="rag-arch-title">Policy RAG architecture</title>
+      <desc id="rag-arch-desc">Policy documents are embedded with Ollama into a local vector index. A question from the CLI or the API is retrieved from that index, reranked, sent to Gemini, and returned as a short answer with a source file. The chat window calls the API.</desc>
+      <defs>
+        <marker id="arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+          <polygon points="0 0, 8 3, 0 6" fill="#64748b"/>
+        </marker>
+        <marker id="arrow-accent" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+          <polygon points="0 0, 8 3, 0 6" fill="#3b82f6"/>
+        </marker>
+        <marker id="arrow-link" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+          <polygon points="0 0, 8 3, 0 6" fill="#2563eb"/>
+        </marker>
+      </defs>
+
+      <rect width="960" height="520" fill="#f8fafc"/>
+
+      <!-- Zones -->
+      <rect x="40" y="48" width="648" height="120" rx="8" fill="rgba(30,41,59,0.02)" stroke="rgba(30,41,59,0.10)" stroke-width="0.8"/>
+      <rect x="52" y="52" width="80" height="12" rx="2" fill="#f8fafc"/>
+      <text x="92" y="61" fill="rgba(30,41,59,0.40)" font-size="8" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" text-anchor="middle" letter-spacing="0.14em">INDEX ONCE</text>
+
+      <rect x="40" y="248" width="880" height="136" rx="8" fill="rgba(30,41,59,0.02)" stroke="rgba(30,41,59,0.10)" stroke-width="0.8"/>
+      <rect x="52" y="252" width="104" height="12" rx="2" fill="#f8fafc"/>
+      <text x="104" y="261" fill="rgba(30,41,59,0.40)" font-size="8" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" text-anchor="middle" letter-spacing="0.14em">EACH QUESTION</text>
+
+      <!-- Arrows (behind nodes) -->
+      <line x1="208" y1="116" x2="272" y2="116" stroke="#64748b" stroke-width="1.2" marker-end="url(#arrow)"/>
+      <line x1="440" y1="116" x2="504" y2="116" stroke="#64748b" stroke-width="1.2" marker-end="url(#arrow)"/>
+      <path d="M 588,152 V 208 Q 588,216 580,216 H 452 Q 444,216 444,224 V 280" fill="none" stroke="#64748b" stroke-width="1.2" marker-end="url(#arrow)"/>
+      <line x1="356" y1="280" x2="356" y2="152" stroke="#64748b" stroke-width="1" stroke-dasharray="4,3" marker-end="url(#arrow)"/>
+      <line x1="200" y1="328" x2="264" y2="328" stroke="#3b82f6" stroke-width="1.2" marker-end="url(#arrow-accent)"/>
+      <line x1="456" y1="328" x2="520" y2="328" stroke="#2563eb" stroke-width="1.2" marker-end="url(#arrow-link)"/>
+      <line x1="688" y1="328" x2="752" y2="328" stroke="#64748b" stroke-width="1.2" marker-end="url(#arrow)"/>
+
+      <!-- Arrow labels -->
+      <rect x="212" y="96" width="56" height="12" rx="2" fill="#f8fafc"/>
+      <text x="240" y="105" fill="#64748b" font-size="8" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" text-anchor="middle" letter-spacing="0.06em">CHUNKS</text>
+      <rect x="444" y="96" width="56" height="12" rx="2" fill="#f8fafc"/>
+      <text x="472" y="105" fill="#64748b" font-size="8" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" text-anchor="middle" letter-spacing="0.06em">VECTORS</text>
+      <rect x="484" y="196" width="64" height="12" rx="2" fill="#f8fafc"/>
+      <text x="516" y="205" fill="#64748b" font-size="8" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" text-anchor="middle" letter-spacing="0.06em">RETRIEVE</text>
+      <rect x="296" y="240" width="48" height="12" rx="2" fill="#f8fafc"/>
+      <text x="320" y="249" fill="#64748b" font-size="8" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" text-anchor="middle" letter-spacing="0.06em">EMBED</text>
+      <rect x="204" y="308" width="56" height="12" rx="2" fill="#f8fafc"/>
+      <text x="232" y="317" fill="#3b82f6" font-size="8" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" text-anchor="middle" letter-spacing="0.06em">QUESTION</text>
+      <rect x="460" y="308" width="56" height="12" rx="2" fill="#f8fafc"/>
+      <text x="488" y="317" fill="#2563eb" font-size="8" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" text-anchor="middle" letter-spacing="0.06em">CONTEXT</text>
+      <rect x="692" y="308" width="56" height="12" rx="2" fill="#f8fafc"/>
+      <text x="720" y="317" fill="#64748b" font-size="8" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" text-anchor="middle" letter-spacing="0.06em">ANSWER</text>
+
+      <!-- Policies -->
+      <rect x="56" y="80" width="152" height="72" rx="6" fill="#f8fafc"/>
+      <rect x="56" y="80" width="152" height="72" rx="6" fill="#ffffff" stroke="#1e293b" stroke-width="1"/>
+      <rect x="64" y="88" width="32" height="12" rx="2" fill="transparent" stroke="rgba(30,41,59,0.40)" stroke-width="0.8"/>
+      <text x="80" y="97" fill="rgba(30,41,59,0.80)" font-size="8" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" text-anchor="middle" letter-spacing="0.08em">DOCS</text>
+      <text x="132" y="120" fill="#1e293b" font-size="12" font-weight="600" font-family="Inter, sans-serif" text-anchor="middle">Policy documents</text>
+      <text x="132" y="136" fill="#64748b" font-size="8" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" text-anchor="middle">data/*.txt</text>
+
+      <!-- Ollama -->
+      <rect x="272" y="80" width="168" height="72" rx="6" fill="#f8fafc"/>
+      <rect x="272" y="80" width="168" height="72" rx="6" fill="rgba(30,41,59,0.03)" stroke="rgba(30,41,59,0.30)" stroke-width="1"/>
+      <rect x="280" y="88" width="40" height="12" rx="2" fill="transparent" stroke="rgba(30,41,59,0.30)" stroke-width="0.8"/>
+      <text x="300" y="97" fill="rgba(30,41,59,0.70)" font-size="8" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" text-anchor="middle" letter-spacing="0.08em">LOCAL</text>
+      <text x="356" y="120" fill="#1e293b" font-size="12" font-weight="600" font-family="Inter, sans-serif" text-anchor="middle">Ollama embeddings</text>
+      <text x="356" y="136" fill="#64748b" font-size="8" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" text-anchor="middle">nomic-embed-text</text>
+
+      <!-- Index -->
+      <rect x="504" y="80" width="168" height="72" rx="6" fill="#f8fafc"/>
+      <rect x="504" y="80" width="168" height="72" rx="6" fill="rgba(30,41,59,0.05)" stroke="#64748b" stroke-width="1"/>
+      <rect x="512" y="88" width="40" height="12" rx="2" fill="transparent" stroke="rgba(100,116,139,0.40)" stroke-width="0.8"/>
+      <text x="532" y="97" fill="rgba(100,116,139,0.90)" font-size="8" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" text-anchor="middle" letter-spacing="0.08em">STORE</text>
+      <text x="588" y="120" fill="#1e293b" font-size="12" font-weight="600" font-family="Inter, sans-serif" text-anchor="middle">Vector index</text>
+      <text x="588" y="136" fill="#64748b" font-size="8" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" text-anchor="middle">storage/</text>
+
+      <!-- Ask -->
+      <rect x="56" y="288" width="144" height="80" rx="6" fill="#f8fafc"/>
+      <rect x="56" y="288" width="144" height="80" rx="6" fill="rgba(100,116,139,0.10)" stroke="#94a3b8" stroke-width="1"/>
+      <rect x="64" y="296" width="28" height="12" rx="2" fill="transparent" stroke="rgba(148,163,184,0.80)" stroke-width="0.8"/>
+      <text x="78" y="305" fill="#64748b" font-size="8" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" text-anchor="middle" letter-spacing="0.08em">ASK</text>
+      <text x="128" y="332" fill="#1e293b" font-size="12" font-weight="600" font-family="Inter, sans-serif" text-anchor="middle">You</text>
+      <text x="128" y="348" fill="#64748b" font-size="8" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" text-anchor="middle">CLI or API</text>
+
+      <!-- Query engine (focal) -->
+      <rect x="264" y="280" width="192" height="96" rx="6" fill="#f8fafc"/>
+      <rect x="264" y="280" width="192" height="96" rx="6" fill="rgba(59,130,246,0.08)" stroke="#3b82f6" stroke-width="1.2"/>
+      <rect x="272" y="288" width="28" height="12" rx="2" fill="transparent" stroke="rgba(59,130,246,0.50)" stroke-width="0.8"/>
+      <text x="286" y="297" fill="#2563eb" font-size="8" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" text-anchor="middle" letter-spacing="0.08em">RAG</text>
+      <text x="360" y="332" fill="#1e293b" font-size="12" font-weight="600" font-family="Inter, sans-serif" text-anchor="middle">Query engine</text>
+      <text x="360" y="348" fill="#64748b" font-size="8" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" text-anchor="middle">top 10 · rerank 3</text>
+
+      <!-- Gemini -->
+      <rect x="520" y="288" width="168" height="80" rx="6" fill="#f8fafc"/>
+      <rect x="520" y="288" width="168" height="80" rx="6" fill="rgba(30,41,59,0.03)" stroke="rgba(30,41,59,0.30)" stroke-width="1"/>
+      <rect x="528" y="296" width="28" height="12" rx="2" fill="transparent" stroke="rgba(30,41,59,0.30)" stroke-width="0.8"/>
+      <text x="542" y="305" fill="rgba(30,41,59,0.70)" font-size="8" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" text-anchor="middle" letter-spacing="0.08em">API</text>
+      <text x="604" y="332" fill="#1e293b" font-size="12" font-weight="600" font-family="Inter, sans-serif" text-anchor="middle">Gemini</text>
+      <text x="604" y="348" fill="#64748b" font-size="8" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" text-anchor="middle">gemini-3.5-flash-lite</text>
+
+      <!-- Answer -->
+      <rect x="752" y="288" width="152" height="80" rx="6" fill="#f8fafc"/>
+      <rect x="752" y="288" width="152" height="80" rx="6" fill="#ffffff" stroke="#1e293b" stroke-width="1"/>
+      <rect x="760" y="296" width="28" height="12" rx="2" fill="transparent" stroke="rgba(30,41,59,0.40)" stroke-width="0.8"/>
+      <text x="774" y="305" fill="rgba(30,41,59,0.80)" font-size="8" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" text-anchor="middle" letter-spacing="0.08em">OUT</text>
+      <text x="828" y="332" fill="#1e293b" font-size="12" font-weight="600" font-family="Inter, sans-serif" text-anchor="middle">Cited answer</text>
+      <text x="828" y="348" fill="#64748b" font-size="8" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" text-anchor="middle">Answer + Source</text>
+
+      <!-- Legend -->
+      <line x1="40" y1="432" x2="920" y2="432" stroke="rgba(30,41,59,0.10)" stroke-width="0.8"/>
+      <text x="40" y="456" fill="#64748b" font-size="8" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" letter-spacing="0.14em">LEGEND</text>
+
+      <rect x="40" y="472" width="12" height="12" rx="2" fill="rgba(59,130,246,0.08)" stroke="#3b82f6" stroke-width="1"/>
+      <text x="58" y="482" fill="#64748b" font-size="8" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">Query step</text>
+
+      <rect x="168" y="472" width="12" height="12" rx="2" fill="rgba(30,41,59,0.05)" stroke="#64748b" stroke-width="1"/>
+      <text x="186" y="482" fill="#64748b" font-size="8" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">On disk</text>
+
+      <rect x="280" y="472" width="12" height="12" rx="2" fill="rgba(30,41,59,0.03)" stroke="rgba(30,41,59,0.30)" stroke-width="1"/>
+      <text x="298" y="482" fill="#64748b" font-size="8" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">Model</text>
+
+      <line x1="392" y1="478" x2="416" y2="478" stroke="#3b82f6" stroke-width="1.2" marker-end="url(#arrow-accent)"/>
+      <text x="424" y="482" fill="#64748b" font-size="8" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">Question</text>
+
+      <line x1="520" y1="478" x2="544" y2="478" stroke="#2563eb" stroke-width="1.2" marker-end="url(#arrow-link)"/>
+      <text x="552" y="482" fill="#64748b" font-size="8" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">Gemini call</text>
+
+      <line x1="668" y1="478" x2="692" y2="478" stroke="#64748b" stroke-width="1" stroke-dasharray="4,3"/>
+      <text x="700" y="482" fill="#64748b" font-size="8" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">Embed question</text>
+    </svg>
+
+    <div class="cards">
+      <article class="card">
+        <p class="eyebrow">Once</p>
+        <div class="card-header">
+          <span class="dot ink"></span>
+          <h2>Build the index</h2>
+        </div>
+        <ul>
+          <li>Read the five policy files in <code>data/</code>.</li>
+          <li>Split them into 512-token chunks with 64 tokens of overlap.</li>
+          <li>Embed locally and save the index under <code>storage/</code>.</li>
+        </ul>
+      </article>
+      <article class="card">
+        <p class="eyebrow">Every question</p>
+        <div class="card-header">
+          <span class="dot accent"></span>
+          <h2>Retrieve, then rerank</h2>
+        </div>
+        <ul>
+          <li>Embed the question with the same local model.</li>
+          <li>Take the 10 nearest chunks, then keep the best 3.</li>
+          <li>Prefix each chunk with its file name.</li>
+        </ul>
+      </article>
+      <article class="card">
+        <p class="eyebrow">Answer</p>
+        <div class="card-header">
+          <span class="dot link"></span>
+          <h2>Stay inside the docs</h2>
+        </div>
+        <ul>
+          <li>Gemini may use only the retrieved text.</li>
+          <li>The reply is one to three sentences.</li>
+          <li>The source line is the file names actually retrieved.</li>
+        </ul>
+      </article>
+    </div>
+
+    <footer>llama-rag-demo · LlamaIndex · Ollama · Gemini</footer>
+  </div>
+</body>
+</html>

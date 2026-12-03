@@ -1,0 +1,47 @@
+ACME CORPORATION
+Remote Work Policy
+Document ID: POL-RW-001
+Effective Date: 1 January 2026
+Owner: People & Culture
+
+1. Purpose
+This policy sets out the rules for employees who work from a location other than an
+Acme office. It covers eligibility, core hours, equipment, and how managers approve
+remote arrangements.
+
+2. Eligibility
+Full-time and part-time employees who have completed probation may request remote
+work. Roles that require on-site equipment, regulated physical access, or face-to-
+face customer service may be excluded. The People Partner and the line manager
+must both approve the request in writing.
+
+3. Core Hours and Availability
+Remote employees must be reachable on company chat and email between 10:00 and
+15:00 in their local time zone on scheduled workdays. Outside core hours they may
+set their own schedule, provided weekly contracted hours are met and meeting
+commitments are honoured.
+
+4. Equipment and Workspace
+Acme provides a laptop, headset, and a one-time home-office stipend of AUD 500.
+Employees are responsible for a reliable internet connection of at least 50 Mbps
+download. Company devices must remain encrypted and must not be shared with
+household members.
+
+5. Office Presence
+Employees on a hybrid arrangement must attend the office at least two days per
+week unless their manager grants a temporary exception. Fully remote roles are
+reviewed every six months.
+
+Frequently Asked Questions
+
+Q1: How many days per week must a hybrid employee come into the office?
+A1: Hybrid employees must attend the office at least two days per week, unless
+their manager grants a temporary exception.
+
+Q2: What home-office stipend does Acme provide for remote workers?
+A2: Acme provides a one-time home-office stipend of AUD 500, in addition to a
+company laptop and headset.
+
+Q3: During which hours must remote employees be reachable on chat and email?
+A3: Remote employees must be reachable between 10:00 and 15:00 in their local
+time zone on scheduled workdays.
