@@ -3,6 +3,7 @@
     .venv/bin/python evals/run.py
 """
 
+import ast
 import json
 import re
 import sys
@@ -19,6 +20,7 @@ RESULTS = Path(__file__).resolve().parent / "results"
 
 
 def load_cases(path: Path) -> list[dict]:
+    """Read golden cases from a JSON array or from one JSON object per line."""
     text = path.read_text().strip()
     if text.startswith("["):
         cases = json.loads(text)
@@ -30,6 +32,7 @@ def load_cases(path: Path) -> list[dict]:
 
 
 def split_response(text: str) -> tuple[str, str | None]:
+    """Pull the answer text and source filename out of an Answer / Source block."""
     match = re.search(r"(?is)^Answer:\s*(.*?)(?:\nSource:\s*(.*))?$", text.strip())
     if not match:
         return text.strip(), None
@@ -54,6 +57,7 @@ def automatic_checks(case: dict, answer: str, source: str | None) -> dict:
 
 
 def ask(engine, case: dict) -> dict:
+    """Query the index for one case and attach the automatic check results."""
     formatted = format_response(engine.query(case["question"]))
     answer, source = split_response(formatted)
     checks = automatic_checks(case, answer, source)
@@ -69,7 +73,25 @@ def ask(engine, case: dict) -> dict:
     }
 
 
+def readable_error(text: str) -> dict:
+    """Split an API error into a short message and a nested detail object."""
+    start = text.find("{")
+    if start == -1:
+        return {"message": text.strip()}
+    summary = text[:start].strip(" .")
+    try:
+        detail = ast.literal_eval(text[start:])
+    except (SyntaxError, ValueError):
+        return {"message": text.strip()}
+    if not isinstance(detail, dict):
+        return {"message": text.strip()}
+    error = {"message": summary or text.strip()}
+    error["detail"] = detail
+    return error
+
+
 def print_result(result: dict) -> None:
+    """Print PASS or FAIL, and the failed source or span details."""
     mark = "PASS" if result["passed"] else "FAIL"
     print(f"{mark}  {result['id']}")
     if result["passed"]:
@@ -85,6 +107,7 @@ def print_result(result: dict) -> None:
 
 
 def main() -> None:
+    """Run every golden case, print the score, and write a timestamped results file."""
     cases = load_cases(GOLDEN)
     engine, status = build_query_engine()
     print(status)
@@ -107,7 +130,7 @@ def main() -> None:
                 "missing_spans": list(case.get("must_include", [])),
                 "forbidden_spans": [],
                 "passed": False,
-                "error": str(exc),
+                "error": readable_error(str(exc)),
             }
             print(f"      error: {exc}")
         results.append(result)
@@ -115,8 +138,8 @@ def main() -> None:
 
     RESULTS.mkdir(parents=True, exist_ok=True)
     stamp = datetime.now().strftime("%Y-%m-%dT%H%M%S")
-    path = RESULTS / f"{stamp}.jsonl"
-    path.write_text("".join(json.dumps(result) + "\n" for result in results))
+    path = RESULTS / f"{stamp}.json"
+    path.write_text(json.dumps(results, indent=2, ensure_ascii=False) + "\n")
 
     passed = sum(1 for result in results if result["passed"])
     print(f"\n{passed}/{len(results)} passed automatic checks")

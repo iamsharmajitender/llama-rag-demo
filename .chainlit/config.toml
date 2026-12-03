@@ -8,7 +8,9 @@ mask_user_env = false
 allow_origins = ["*"]
 
 [features]
-unsafe_allow_html = false
+# The cited answer and the matching policy sentence use a mark tag.
+# Assistant text is escaped before it is shown.
+unsafe_allow_html = true
 latex = false
 user_message_markdown = true
 edit_message = true
@@ -29,6 +31,8 @@ default_theme = "light"
 language = "en-US"
 cot = "hidden"
 confirm_new_chat = false
+custom_css = "/public/highlight.css"
+custom_js = "/public/highlight-source.js"
 
 [meta]
 generated_by = "2.12.0"

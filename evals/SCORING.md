@@ -6,7 +6,7 @@ Run the questions first:
 .venv/bin/python evals/run.py
 ```
 
-That writes `evals/results/<timestamp>.jsonl`. Each line has the question, `expected_answer`, `expected_source`, `abstain`, the model's `answer` and `source`, and the automatic checks (`source_ok`, `missing_spans`, `forbidden_spans`, `passed`).
+That writes `evals/results/<timestamp>.json`. Each record has the question, `expected_answer`, `expected_source`, `abstain`, the model's `answer` and `source`, and the automatic checks (`source_ok`, `missing_spans`, `forbidden_spans`, `passed`).
 
 Automatic checks only look for exact strings: the source filename, every `must_include` span, and no `must_not_include` span. They do not decide whether a paraphrase is right or whether the answer invented an extra fact. Use the checklist or the judge for that. If the two disagree, the manual mark wins.
 
@@ -14,7 +14,7 @@ A case passes only when fact, source, and no-invention are all pass. Report `pas
 
 ## Manual checklist
 
-Read one results line at a time. Do not open the retrieved chunks. Mark each check pass or fail.
+Read one result at a time. Do not open the retrieved chunks. Mark each check pass or fail.
 
 1. **Fact.** The answer states the fact in `expected_answer`, in those words or a fair paraphrase. If `abstain` is true, the answer must say the fact was not found and point to customer care. A nearby policy is a fail.
 2. **Source.** `source` equals `expected_source`. If `expected_source` is null, `source` must be null. Any filename on an abstain is a fail.
@@ -22,7 +22,7 @@ Read one results line at a time. Do not open the retrieved chunks. Mark each che
 
 ## Judge prompt
 
-Send this to a second model, not the one that wrote the answer. Fill the braces from the results line. Do not attach retrieved chunks or policy files.
+Send this to a second model, not the one that wrote the answer. Fill the braces from the result. Do not attach retrieved chunks or policy files.
 
 ```text
 You score one policy-assistant answer against a gold case. Return only JSON:

@@ -59,7 +59,7 @@ API and chat window:
 scripts/start.sh
 ```
 
-That starts the API at http://127.0.0.1:8000, the chat at http://127.0.0.1:8501, and opens the chat. `scripts/stop.sh` stops both and deletes the vector index. The chat sends each question to `POST /ask`.
+That starts the API at http://127.0.0.1:8000, the chat at http://127.0.0.1:8501, and opens the chat. `scripts/stop.sh` stops both and deletes the vector index. The chat sends each question to `POST /ask`. Clicking the source file highlights the answer in the chat and marks the matching sentence in the policy.
 
 ## Architecture
 

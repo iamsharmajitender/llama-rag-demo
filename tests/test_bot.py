@@ -48,6 +48,18 @@ class PolicyFileTests(unittest.TestCase):
         text = assistant_text({"content": "I could not find that.", "source": None})
         self.assertEqual(text, "I could not find that.")
 
+    def test_assistant_text_escapes_html(self) -> None:
+        text = assistant_text({"content": "<script>alert(1)</script>"})
+        self.assertEqual(text, "&lt;script&gt;alert(1)&lt;/script&gt;")
+        self.assertNotIn("<script>", text)
+
+    def test_assistant_text_highlights_the_answer_and_not_the_confidence(self) -> None:
+        text = assistant_text(
+            {"content": "At least two days.", "confidence": 88},
+            highlight=True,
+        )
+        self.assertEqual(text, "<mark>At least two days.</mark>\n\nConfidence: 88%")
+
 
 class AnswerQuestionTests(unittest.TestCase):
     def test_posts_the_question_and_returns_the_answer(self) -> None:

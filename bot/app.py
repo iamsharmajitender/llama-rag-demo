@@ -20,6 +20,7 @@ from bot.client import (  # noqa: E402
     policy_file,
     source_file,
 )
+from bot.highlight import highlighted_source  # noqa: E402
 
 
 @cl.set_starters
@@ -37,10 +38,18 @@ async def open_source(action: cl.Action):
     cited = policy_file(str(action.payload.get("source") or ""))
     if cited is None:
         return
-    element = cl.Text(name=cited.name, path=str(cited), display="side")
+    answer = str(action.payload.get("answer") or "")
+    document = highlighted_source(cited.read_text(encoding="utf-8"), answer)
+    element = cl.Text(name=cited.name, content=document, display="side")
+    confidence = action.payload.get("confidence")
     for message in chat_context.get():
         if message.id == action.forId:
             message.elements = [element]
+            if answer:
+                message.content = assistant_text(
+                    {"content": answer, "confidence": confidence},
+                    highlight=True,
+                )
             await message.update()
             return
 
@@ -62,7 +71,11 @@ async def on_message(message: cl.Message):
                 name="open_source",
                 label=cited.name,
                 tooltip="Open the source",
-                payload={"source": cited.name},
+                payload={
+                    "source": cited.name,
+                    "answer": result["content"],
+                    "confidence": result.get("confidence"),
+                },
                 icon="file-text",
             )
         )

@@ -1,0 +1,42 @@
+mark {
+  background-color: #fde68a;
+  color: #1e293b;
+  border-radius: 0.15em;
+  padding: 0 0.15em;
+}
+
+/* Message window: same width as the input, filling the space above it. */
+.relative.flex.flex-col.flex-grow.overflow-y-auto {
+  flex: 1 1 auto;
+  min-height: 0;
+  width: min(46rem, calc(100% - 2rem));
+  margin: 0.25rem auto 0.75rem;
+  border: 2px solid hsl(111 15% 27%);
+  border-radius: 0.75rem;
+  box-sizing: border-box;
+  overflow: hidden;
+}
+
+/* The inner pane is what actually scrolls. */
+.relative.flex.flex-col.flex-grow.overflow-y-auto > .flex.flex-col.flex-grow.overflow-y-auto {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+}
+
+/* Opening screen has no separate input below, so the frame hugs the content. */
+.relative.flex.flex-col.flex-grow.overflow-y-auto:has(#welcome-screen) {
+  flex: 0 1 auto;
+  margin: auto;
+  overflow: visible;
+}
+
+/* The welcome block is pulled up over the header. Keep it inside the frame. */
+#welcome-screen {
+  flex-grow: 0;
+  margin-top: 0;
+}
+
+.dark .relative.flex.flex-col.flex-grow.overflow-y-auto {
+  border-color: hsl(111 22% 62%);
+}

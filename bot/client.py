@@ -1,5 +1,6 @@
 """Calls the policy API and resolves a cited file inside data/."""
 
+import html
 import os
 from pathlib import Path
 
@@ -71,8 +72,10 @@ def source_file(result: dict) -> Path | None:
     return policy_file(result.get("source"))
 
 
-def assistant_text(result: dict) -> str:
-    content = result["content"]
+def assistant_text(result: dict, *, highlight: bool = False) -> str:
+    content = html.escape(str(result["content"]))
+    if highlight:
+        content = f"<mark>{content}</mark>"
     confidence = result.get("confidence")
     if isinstance(confidence, bool) or not isinstance(confidence, int):
         return content
