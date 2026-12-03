@@ -1,8 +1,37 @@
 .DS_Store
-node_modules/
+
+# Secrets and local env
 .env
 .env.*
-*.log
+
+# Local runtime
 .files/
-.chainlit/translations/
 .run/
+.venv/
+venv/
+
+# Editor and agent config
+.cursor/
+.idea/
+.vscode/
+
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+*.egg-info/
+dist/
+build/
+
+# Generated on start; rebuilt from data/
+storage/
+
+# Eval run output
+evals/results/
+
+*.log
+.chainlit/translations/
