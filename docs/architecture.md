@@ -9,7 +9,7 @@ Documents are embedded once with a local model and kept on disk. Each question r
 - [Retrieve, then rerank](#retrieve-then-rerank)
 - [Stay inside the docs](#stay-inside-the-docs)
 
-![Policy documents are embedded with Ollama into a local vector index. A question from the CLI or the API is retrieved from that index, reranked, sent to Gemini, and returned as a short answer with a source file.](architecture.svg)
+![Policy documents are embedded with Ollama into a local vector index. A question from the CLI or the API is retrieved from that index, reranked, sent to Gemini, and returned as a short answer with a source file.](architecture/architecture.svg)
 
 ## What each box does
 

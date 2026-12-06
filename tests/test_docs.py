@@ -67,8 +67,8 @@ class DiagramDocsTests(unittest.TestCase):
     def test_diagram_pages_embed_svg_pictures(self) -> None:
         for name in ("architecture", "request"):
             page = (ROOT / "docs" / f"{name}.md").read_text()
-            svg = (ROOT / "docs" / f"{name}.svg").read_text()
-            self.assertIn(f"]({name}.svg)", page)
+            svg = (ROOT / "docs" / "architecture" / f"{name}.svg").read_text()
+            self.assertIn(f"](architecture/{name}.svg)", page)
             self.assertTrue(svg.lstrip().startswith("<svg"))
             self.assertIn("xmlns=\"http://www.w3.org/2000/svg\"", svg)
             self.assertTrue(svg.rstrip().endswith("</svg>"))
