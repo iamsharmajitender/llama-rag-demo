@@ -14,6 +14,8 @@ The service exposes one application route, `POST /ask`. FastAPI also serves its 
 { "question": "How many days per week must a hybrid employee come into the office?" }
 ```
 
+<a id="response"></a>
+
 ## Response `200`
 
 | Field | Type | Meaning |
