@@ -15,6 +15,18 @@ class DiagramDocsTests(unittest.TestCase):
         self.assertFalse((ROOT / "docs/architecture.html").exists())
         self.assertFalse((ROOT / "docs/request.html").exists())
 
+    def test_readme_points_at_split_docs(self) -> None:
+        readme = README.read_text()
+        for name in ("storage", "retrieval", "api", "evals"):
+            self.assertIn(f"docs/{name}.md", readme)
+            self.assertTrue((ROOT / "docs" / f"{name}.md").is_file())
+        self.assertIn("customercare@jitu.com", readme)
+        self.assertNotIn("customer care at jitu.com", readme)
+        self.assertIn("requirements.txt", readme)
+        self.assertTrue((ROOT / "requirements.txt").is_file())
+        scoring = (ROOT / "evals" / "SCORING.md").read_text()
+        self.assertIn("docs/evals.md", scoring)
+
     def test_diagram_pages_embed_svg_pictures(self) -> None:
         for name in ("architecture", "request"):
             page = (ROOT / "docs" / f"{name}.md").read_text()
