@@ -52,7 +52,7 @@ class DiagramDocsTests(unittest.TestCase):
         self.assertNotIn("docs/api.md#request", contents)
 
         pages = {
-            "architecture.md": ("#build-the-index", "#retrieve-then-rerank", "#stay-inside-the-docs"),
+            "architecture.md": ("#what-each-box-does", "#build-the-index", "#retrieve-then-rerank", "#stay-inside-the-docs"),
             "storage.md": ("#chunk-record", "#metadata-on-each-chunk", "#vector-store-maps"),
             "retrieval.md": ("#chunking", "#similarity-search", "#rerank", "#fusion-and-answer-synthesis"),
             "api.md": ("#request", "#response", "#errors"),
