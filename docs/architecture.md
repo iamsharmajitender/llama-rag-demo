@@ -4,6 +4,7 @@ Documents are embedded once with a local model and kept on disk. Each question r
 
 ## Contents
 
+- [What each box does](#what-each-box-does)
 - [Build the index](#build-the-index)
 - [Retrieve, then rerank](#retrieve-then-rerank)
 - [Stay inside the docs](#stay-inside-the-docs)

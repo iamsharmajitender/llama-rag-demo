@@ -15,7 +15,7 @@ The same pipeline serves a terminal loop and a local HTTP API. The chat window c
 | [API](docs/api.md) | Field rules and errors for `POST /ask` |
 | [Evals](docs/evals.md) | The golden set and how a run is scored |
 
-On this page: [Demo](#demo) · [What you can ask](#what-you-can-ask) · [Quick start](#quick-start) · [Architecture](#architecture) · [HTTP API](#http-api) · [Knobs](#knobs) · [Layout](#layout) · [Commands](#commands)
+On this page: [Demo](#demo) · [What you can ask](#what-you-can-ask) · [Any document chat](#any-document-chat) · [Quick start](#quick-start) · [Architecture](#architecture) · [HTTP API](#http-api) · [Knobs](#knobs) · [Layout](#layout) · [Commands](#commands)
 
 ## Demo
 
@@ -32,6 +32,21 @@ The corpus is five plain-text policies for a fictional company, Acme:
 - Remote work
 
 The chat window suggests a few questions, such as how many days a hybrid employee must be in the office, how soon an expense claim must be lodged, how quickly a suspected security incident must be reported, and what the employee referral bonus is. That last question is not in any policy. If the documents do not state the answer, the assistant does not guess. It says so and asks you to reach out to customercare@jitu.com.
+
+## Any document chat
+
+Company policy is the corpus in this repo. The architecture is a document chat engine: put plain-text files in `data/`, rebuild the index, and the same path answers from those files. Embeddings stay local. Retrieval still keeps the nearest passages. The reply is still short, cited, and limited to text that was actually retrieved.
+
+Swap the folder and you have the same engine for another field:
+
+| Field | Documents you would load |
+|-------|--------------------------|
+| Legal | Contracts, matter notes, playbooks |
+| Banking | Product terms, credit policy, procedure manuals |
+| Architecture | Specifications, standards, project briefs |
+| Government | Acts, agency guidance, public notices |
+
+Any other plain-text set works the same way: clinical protocols, insurance wordings, engineering standards, internal runbooks. Change the files in `data/` and, if you want a different hand-off, the address in the abstention line in `rag/prompts.py`. Chunking, search, rerank, the source line, and the rule that the model answers only from retrieved text stay as they are in [Architecture](#architecture).
 
 ## Quick start
 
