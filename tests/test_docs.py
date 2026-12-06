@@ -27,45 +27,42 @@ class DiagramDocsTests(unittest.TestCase):
         scoring = (ROOT / "evals" / "SCORING.md").read_text()
         self.assertIn("docs/evals.md", scoring)
 
-    def test_readme_contents_links_every_concept(self) -> None:
+    def test_readme_contents_links_pages_once(self) -> None:
         readme = README.read_text()
-        self.assertIn("## Contents", readme)
+        contents = readme.split("## Contents", 1)[1].split("## Demo", 1)[0]
         for link in (
+            "docs/architecture.md",
+            "docs/request.md",
+            "docs/storage.md",
+            "docs/retrieval.md",
+            "docs/api.md",
+            "docs/evals.md",
             "#demo",
             "#what-you-can-ask",
             "#quick-start",
             "#architecture",
-            "#what-happens-to-one-question",
             "#http-api",
             "#knobs",
             "#layout",
             "#commands",
-            "docs/architecture.md#build-the-index",
-            "docs/architecture.md#retrieve-then-rerank",
-            "docs/architecture.md#stay-inside-the-docs",
-            "docs/request.md",
-            "docs/storage.md#chunk-record",
-            "docs/storage.md#metadata-on-each-chunk",
-            "docs/storage.md#vector-store-maps",
-            "docs/retrieval.md#chunking",
-            "docs/retrieval.md#similarity-search",
-            "docs/retrieval.md#rerank",
-            "docs/retrieval.md#fusion-and-answer-synthesis",
-            "docs/api.md#request",
-            "docs/api.md#response",
-            "docs/api.md#errors",
-            "docs/evals.md#golden-cases",
-            "docs/evals.md#what-one-run-does",
-            "docs/evals.md#automatic-checks",
-            "docs/evals.md#scoring-a-result-by-hand",
-            "docs/evals.md#judge-prompt",
         ):
-            self.assertIn(f"]({link})", readme)
-        architecture = (ROOT / "docs" / "architecture.md").read_text()
-        self.assertIn('id="build-the-index"', architecture)
-        self.assertIn('id="retrieve-then-rerank"', architecture)
-        self.assertIn('id="stay-inside-the-docs"', architecture)
-        self.assertIn('id="response"', (ROOT / "docs" / "api.md").read_text())
+            self.assertIn(f"]({link})", contents)
+        self.assertNotIn("#chunk-record", contents)
+        self.assertNotIn("#golden-cases", contents)
+        self.assertNotIn("docs/api.md#request", contents)
+
+        pages = {
+            "architecture.md": ("#build-the-index", "#retrieve-then-rerank", "#stay-inside-the-docs"),
+            "storage.md": ("#chunk-record", "#metadata-on-each-chunk", "#vector-store-maps"),
+            "retrieval.md": ("#chunking", "#similarity-search", "#rerank", "#fusion-and-answer-synthesis"),
+            "api.md": ("#request", "#response", "#errors"),
+            "evals.md": ("#golden-cases", "#what-one-run-does", "#automatic-checks", "#scoring-a-result-by-hand", "#judge-prompt"),
+        }
+        for name, links in pages.items():
+            page = (ROOT / "docs" / name).read_text()
+            page_contents = page.split("## Contents", 1)[1].split("## ", 1)[0]
+            for link in links:
+                self.assertIn(f"]({link})", page_contents)
 
     def test_diagram_pages_embed_svg_pictures(self) -> None:
         for name in ("architecture", "request"):

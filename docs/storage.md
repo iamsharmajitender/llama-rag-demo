@@ -2,6 +2,12 @@
 
 There is no database. The first start writes JSON under `storage/`. Later starts load those files. `scripts/stop.sh` deletes the folder.
 
+## Contents
+
+- [Chunk record](#chunk-record)
+- [Metadata on each chunk](#metadata-on-each-chunk)
+- [Vector store maps](#vector-store-maps)
+
 | File | What it holds |
 |------|----------------|
 | `docstore.json` | The chunk text, file metadata, and links between neighboring chunks. |

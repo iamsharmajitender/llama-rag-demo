@@ -2,6 +2,12 @@
 
 Documents are embedded once with a local model and kept on disk. Each question reuses that index, keeps the three most relevant passages, and asks Gemini to answer only from those passages.
 
+## Contents
+
+- [Build the index](#build-the-index)
+- [Retrieve, then rerank](#retrieve-then-rerank)
+- [Stay inside the docs](#stay-inside-the-docs)
+
 ![Policy documents are embedded with Ollama into a local vector index. A question from the CLI or the API is retrieved from that index, reranked, sent to Gemini, and returned as a short answer with a source file.](architecture.svg)
 
 <a id="build-the-index"></a>

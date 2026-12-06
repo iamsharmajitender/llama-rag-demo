@@ -2,6 +2,14 @@
 
 The golden set checks that the assistant states the fact in the policies and refuses questions the policies do not answer. `evals/run.py` asks the query engine directly, the same path as `python demo.py`. It does not call `POST /ask`.
 
+## Contents
+
+- [Golden cases](#golden-cases)
+- [What one run does](#what-one-run-does)
+- [Automatic checks](#automatic-checks)
+- [Scoring a result by hand](#scoring-a-result-by-hand)
+- [Judge prompt](#judge-prompt)
+
 You need the same setup as a normal start: Ollama running, `nomic-embed-text` pulled, and `GOOGLE_API_KEY` in `.env`. If `storage/` is missing, the run builds the index before the first question.
 
 ```bash

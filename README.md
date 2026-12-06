@@ -6,39 +6,16 @@ The same pipeline serves a terminal loop and a local HTTP API. The chat window c
 
 ## Contents
 
-| Concept | Where |
-|---------|--------|
-| [Demo](#demo) | This page |
-| [What you can ask](#what-you-can-ask) | This page |
-| [Quick start](#quick-start) | This page |
-| [Architecture](#architecture) | This page |
-| [What happens to one question](#what-happens-to-one-question) | This page |
-| [Build the index](docs/architecture.md#build-the-index) | [Architecture diagram](docs/architecture.md) |
-| [Retrieve, then rerank](docs/architecture.md#retrieve-then-rerank) | [Architecture diagram](docs/architecture.md) |
-| [Stay inside the docs](docs/architecture.md#stay-inside-the-docs) | [Architecture diagram](docs/architecture.md) |
-| [One chat question](docs/request.md) | [Request swimlane](docs/request.md) |
-| [Stored index](docs/storage.md) | [Stored index](docs/storage.md) |
-| [Chunk record](docs/storage.md#chunk-record) | [Stored index](docs/storage.md) |
-| [Metadata on each chunk](docs/storage.md#metadata-on-each-chunk) | [Stored index](docs/storage.md) |
-| [Vector store maps](docs/storage.md#vector-store-maps) | [Stored index](docs/storage.md) |
-| [Retrieval choices](docs/retrieval.md) | [Retrieval choices](docs/retrieval.md) |
-| [Chunking](docs/retrieval.md#chunking) | [Retrieval choices](docs/retrieval.md) |
-| [Similarity search](docs/retrieval.md#similarity-search) | [Retrieval choices](docs/retrieval.md) |
-| [Rerank](docs/retrieval.md#rerank) | [Retrieval choices](docs/retrieval.md) |
-| [Fusion and answer synthesis](docs/retrieval.md#fusion-and-answer-synthesis) | [Retrieval choices](docs/retrieval.md) |
-| [HTTP API](#http-api) | This page |
-| [Request](docs/api.md#request) | [API contract](docs/api.md) |
-| [Response](docs/api.md#response) | [API contract](docs/api.md) |
-| [Errors](docs/api.md#errors) | [API contract](docs/api.md) |
-| [Knobs](#knobs) | This page |
-| [Layout](#layout) | This page |
-| [Commands](#commands) | This page |
-| [Evals](docs/evals.md) | [Evals](docs/evals.md) |
-| [Golden cases](docs/evals.md#golden-cases) | [Evals](docs/evals.md) |
-| [What one run does](docs/evals.md#what-one-run-does) | [Evals](docs/evals.md) |
-| [Automatic checks](docs/evals.md#automatic-checks) | [Evals](docs/evals.md) |
-| [Scoring a result by hand](docs/evals.md#scoring-a-result-by-hand) | [Evals](docs/evals.md) |
-| [Judge prompt](docs/evals.md#judge-prompt) | [Evals](docs/evals.md) |
+| Page | What it covers |
+|------|----------------|
+| [Architecture](docs/architecture.md) | How a policy question becomes a cited answer |
+| [Request](docs/request.md) | One chat question, from the typed line to the cited answer |
+| [Stored index](docs/storage.md) | The JSON files written under `storage/` |
+| [Retrieval](docs/retrieval.md) | Chunking, search, rerank, and the options left unused |
+| [API](docs/api.md) | Field rules and errors for `POST /ask` |
+| [Evals](docs/evals.md) | The golden set and how a run is scored |
+
+On this page: [Demo](#demo) · [What you can ask](#what-you-can-ask) · [Quick start](#quick-start) · [Architecture](#architecture) · [HTTP API](#http-api) · [Knobs](#knobs) · [Layout](#layout) · [Commands](#commands)
 
 ## Demo
 

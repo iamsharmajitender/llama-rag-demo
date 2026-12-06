@@ -2,6 +2,13 @@
 
 The pipeline uses one splitter, cosine search, a cross-encoder rerank, and compact answer synthesis. It does not fuse several retrievers, and it does not mix keyword search with vectors.
 
+## Contents
+
+- [Chunking](#chunking)
+- [Similarity search](#similarity-search)
+- [Rerank](#rerank)
+- [Fusion and answer synthesis](#fusion-and-answer-synthesis)
+
 ## Chunking
 
 In use: `SentenceSplitter` with `chunk_size=512` tokens and `chunk_overlap=64` tokens (`rag/config.py`). It prefers paragraph and sentence boundaries, then falls back to a punctuation split so a chunk does not end mid-sentence when it can avoid it. Overlap keeps the tail of one chunk at the start of the next.

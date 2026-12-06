@@ -2,6 +2,12 @@
 
 The service exposes one application route, `POST /ask`. FastAPI also serves its own schema at `GET /docs`, `GET /redoc`, and `GET /openapi.json`. The chat calls `POST /ask`. The terminal does not. It calls the query engine in process.
 
+## Contents
+
+- [Request](#request)
+- [Response](#response)
+- [Errors](#errors)
+
 ## Request
 
 `POST /ask` with `Content-Type: application/json`.
